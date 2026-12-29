@@ -1065,7 +1065,7 @@ def render_sidebar_citations():
         st.divider()
         st.markdown(
             """
-            <div style="font-size:0.92rem;line-height:1.45;color:var(--text-color, #111111);">
+            <div style="font-size:0.92rem;line-height:1.45;color:inherit;">
               <strong>Data sources &amp; citations:</strong>
               <ul style="margin:0.2rem 0 0 1.15rem;padding:0;">
                 <li style="margin:0.15rem 0;">TCGA WGS microbial counts:
