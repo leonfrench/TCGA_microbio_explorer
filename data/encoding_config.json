@@ -1,0 +1,6 @@
+{
+  "encoding": "arcsinh_u8",
+  "arcsinh_scale": 0.08,
+  "arcsinh_bins": 120,
+  "nan_code": 255
+}
