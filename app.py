@@ -211,11 +211,11 @@ def render_gene_list_mode():
             help="Restrict tested organisms to species in the CZ ID known human pathogen list.",
         )
 
-        tan_blood_cult_only = st.checkbox(
-            "Tan Blood Culture only",
+        tan_human_only = st.checkbox(
+            "Tan healthy-blood human-associated only",
             value=False,
-            key="gl_tan_blood_cult",
-            help="Restrict tested organisms to species detected in human blood cultures in Tan et al. (2023).",
+            key="gl_tan_human",
+            help="Restrict tested organisms to the 117 decontaminated healthy-blood species annotated as human-associated in Tan et al. (Nat. Microbiol. 2023, Table S2).",
         )
 
         species_mtime = os.path.getmtime(os.path.join(DATA_DIR, f"{cohort}_species.csv.gz"))
@@ -272,8 +272,8 @@ def render_gene_list_mode():
         sp_mask &= ~species_df["flag_center_confounded"].to_numpy(dtype=bool)
     if czid_only:
         sp_mask &= species_df["is_czid_pathogen"].to_numpy(dtype=bool)
-    if tan_blood_cult_only:
-        sp_mask &= species_df["tan_blood_culture"].to_numpy(dtype=bool)
+    if tan_human_only:
+        sp_mask &= species_df["tan_human_associated"].to_numpy(dtype=bool)
 
     custom_bg_active = bool(raw_bg.strip())
     bg_unmatched = []
@@ -540,16 +540,16 @@ def render_species_mode():
             value=False,
             key="sp_czid_dropdown",
         )
-        tan_bc_list_only = st.checkbox(
-            "Filter species dropdown to Tan Blood Culture",
+        tan_human_list_only = st.checkbox(
+            "Filter species dropdown to Tan healthy-blood human-associated",
             value=False,
-            key="sp_tan_bc_dropdown",
+            key="sp_tan_human_dropdown",
         )
         sp_drop_mask = np.ones(len(wgs_sp_df), dtype=bool)
         if czid_list_only:
             sp_drop_mask &= wgs_sp_df["is_czid_pathogen"].to_numpy(dtype=bool)
-        if tan_bc_list_only:
-            sp_drop_mask &= wgs_sp_df["tan_blood_culture"].to_numpy(dtype=bool)
+        if tan_human_list_only:
+            sp_drop_mask &= wgs_sp_df["tan_human_associated"].to_numpy(dtype=bool)
         sp_options = wgs_sp_df.loc[sp_drop_mask, "species"].tolist()
 
         default_idx = sp_options.index("Porphyromonas gingivalis") if "Porphyromonas gingivalis" in sp_options else 0

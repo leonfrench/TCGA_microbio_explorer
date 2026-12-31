@@ -5,7 +5,7 @@ Streamlit web application for exploring refactored TCGA WGS Kraken x RSEM microb
 ## Mode 1: Gene list -> Organisms
 
 - Paste any human gene list (HGNC symbols or Ensembl IDs; defaults to a 16-gene Porphyromonas gingivalis tumor signature) at the top of the left sidebar, followed directly by an optional background genes text box (defaults to all named expressed genes).
-- Separate radio buttons for cohort (`Tumor WGS -> Tumor RNA` vs `Blood-normal WGS -> Tumor RNA`) and gene ranking basis (within-project stratified vs pan-cancer), checkboxes to restrict tested organisms to CZ ID known human pathogens and/or Tan blood-culture confirmed species, and collapsed organism QC filters.
+- Separate radio buttons for cohort (`Tumor WGS -> Tumor RNA` vs `Blood-normal WGS -> Tumor RNA`) and gene ranking basis (within-project stratified vs pan-cancer), checkboxes to restrict tested organisms to CZ ID known human pathogens and/or Tan healthy-blood human-associated species (Table S2), and collapsed organism QC filters.
 - Ranks tested organisms highest AUROC first (`% Detected`, `AUROC`, `p`, `p_FDR`, `Rank%`, detections, projects, top project code & full name, Center V, CZ ID / Tan et al. 2023 & Disbiome body-site marker columns, and background genes), summarizes species enrichment across the reference studies, exports CSV, and displays a Top 20 Enriched Organisms x Query Genes heatmap.
 
 ## Mode 2: Species -> Profile
